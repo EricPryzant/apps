@@ -21,7 +21,7 @@ export function pick(pictures, last, random = Math.random) {
 }
 
 export function startEye(setId, eye, levels, known, random = Math.random) {
-  const pictures = known ?? SETS[setId].pictures;
+  const pictures = known || SETS[setId].pictures;
   return {
     setId, eye, levels, pictures, random,
     step: 0, right: 0, wrong: 0, best: null, done: false,
