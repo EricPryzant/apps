@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: #fff; color: #000; overflow: hidden; }
+body { font: 3vh/1.4 system-ui, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; }
+#screen { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2vh 4vw 0; position: relative; }
+h1 { font-size: 6.5vh; line-height: 1.15; margin: 0 0 2vh; }
+p { margin: 0 0 1.6vh; max-width: 48em; }
+ul { margin: 0 0 1.6vh; padding-left: 1.2em; text-align: left; max-width: 48em; }
+li { margin-bottom: .8vh; }
+.bar { height: 5vh; background: #000; margin: 2vh 0; flex: none; }
+.big { font-size: 4.4vh; font-weight: 700; }
+.note { color: #555; }
+#buttons { display: flex; justify-content: center; gap: 2vw; padding: 2vh 4vw 4vh; min-height: 13vh; }
+button { font: inherit; font-weight: 600; padding: 1.2vh 2.4vw; border: .25vh solid #000; border-radius: 1vh; background: #fff; color: #000; cursor: pointer; }
+button.main { background: #000; color: #fff; }
+button:focus-visible { outline: .5vh solid #1a66ff; outline-offset: .4vh; }
+/* Quiet while a picture is up, so the picture is the only thing worth looking at. */
+.testing #buttons button { border-color: #ccc; color: #777; background: #fff; font-weight: 400; }
+.framed { position: relative; flex: none; }
+.framed svg { display: block; }
+.framed i { position: absolute; background: #000; }
+.tag { position: absolute; top: 3vh; right: 3vw; color: #888; font-size: 2.4vh; }
+table { border-collapse: collapse; margin: 1vh 0 2.4vh; font-size: 3.4vh; }
+th, td { padding: 1vh 2.4vw; border-bottom: .2vh solid #ccc; }
+th:first-child { text-align: left; }
+td { font-weight: 700; }

@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+<main id="screen"></main>
+<script type="module">
+import { PICTURES, SETS } from "../pictures.js";
+import { LEVELS, PRACTICE, screenMm } from "../sizing.js";
+import { pick, PER_LEVEL, shuffle, TO_PASS } from "../session.js";
+import { cover, picture } from "../screens.js";
+
+const inches = Number(new URLSearchParams(location.search).get("inches"));
+const FEET = 10;
+const mmPerCssPx = screenMm(inches) / 1920;
+const BAR = 20; // inches
+
+// The same order every time the videos are made.
+let seed = 20;
+const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+// Each frame: how long it stays up, the chapter it starts (if any), and what it shows.
+const frames = [];
+const add = (seconds, html, chapter) => frames.push({ seconds, html, chapter });
+
+add(20,
+  `<h1>For a ${inches} inch TV, at 10 feet</h1><p>Pause and measure. This bar should be <b>${BAR} inches</b> long.</p>` +
+  `<div class="bar" style="width:${(BAR * 25.4) / mmPerCssPx}px"></div>` +
+  `<p>If it isn't, use the video for another TV size, and set the TV's picture size to "Fit" or "Just scan".</p>` +
+  `<ul><li>Sit the child 10 feet from the screen, glasses on if they wear them.</li>` +
+  `<li>They name each picture. Any sensible name counts. Pause if they need longer.</li>` +
+  `<li>Each eye gets ${PER_LEVEL} pictures at each size. ${TO_PASS} right means they can see that size.</li>` +
+  `<li>At age 3, 20/50 is expected. This is a rough check and can't replace an eye exam.</li></ul>`, "Set up");
+
+function round(setId, label) {
+  const ids = SETS[setId].pictures;
+  shuffle(ids, random).forEach((id, i) =>
+    add(4, picture(id, PRACTICE, FEET, mmPerCssPx, `Practice, both eyes · ${PICTURES[id].name}`), i ? undefined : `${label}: practice`));
+  for (const eye of ["right", "left"]) {
+    add(12, cover(eye, `<p>Pause here until they're ready.</p>`), `${label}: ${eye} eye`);
+    let last = null;
+    for (const level of LEVELS)
+      pick(ids, last, random).forEach((id, i) => {
+        last = id;
+        add(5, picture(id, level, FEET, mmPerCssPx,
+          `${eye === "right" ? "Right" : "Left"} eye · 20/${level} · ${i + 1} of ${PER_LEVEL} · ${PICTURES[id].name}`));
+      });
+  }
+}
+
+round("doctor", "Doctor's pictures");
+add(12, `<h1>Four shapes</h1><p class="big">Optional. Stop here if they've had enough.</p>` +
+  `<p>These are the standard shapes for this age: house, apple, circle and square.</p>`, "Four shapes: start");
+round("standard", "Four shapes");
+add(10, `<h1>All done!</h1><p>Call the optometrist if either eye missed 20/50, or one eye did clearly better, on two different days.</p>`, "Done");
+
+window.frameList = frames.map(({ seconds, chapter }) => ({ seconds, chapter }));
+window.showFrame = (i) => { document.getElementById("screen").innerHTML = frames[i].html; };
+</script>
